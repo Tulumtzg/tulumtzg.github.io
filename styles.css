@@ -314,9 +314,32 @@ h2 {
 .card-muted { opacity: .82; }
 
 .card-featured {
+  position: relative;
   grid-column: 1 / -1;
   padding: clamp(1.4rem, 3vw, 2rem);
   gap: .8rem;
+}
+
+/* Judul jadi tautan; lapisan ::after membuat seluruh kartu bisa diklik. */
+.card-utama {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-utama::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.card-utama:focus-visible {
+  outline: none;
+}
+
+.card-utama:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .card-featured h3 {
@@ -399,6 +422,8 @@ h2 {
   gap: 1rem;
   font-size: .9rem;
   padding-top: .35rem;
+  position: relative;
+  z-index: 1;
 }
 
 /* ---------- Tulisan ---------- */
