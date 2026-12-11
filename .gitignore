@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+
+# jangan pernah di-commit
+.git-token
+token.txt
+.git-askpass.sh
